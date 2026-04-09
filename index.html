@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Climb Mountain Vocabulary</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <div class="topbar">
+      <div class="hud-group">
+        <div class="tag" id="scoreLabel">Score: 0</div>
+        <div class="tag" id="levelLabel">Level: 1</div>
+        <div class="tag" id="failsLabel">Fails: 0/3</div>
+        <div class="tag" id="highScoreLabel">High Score: 0</div>
+      </div>
+      <div class="hud-group">
+        <label for="langSelect">Language:</label>
+        <select id="langSelect">
+          <option value="EN">English</option>
+          <option value="VI">Vietnamese</option>
+          <option value="ZH">Chinese</option>
+          <option value="JA">Japanese</option>
+          <option value="KO">Korean</option>
+        </select>
+        <button id="restartBtn" class="muted-btn">Restart</button>
+      </div>
+    </div>
+
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <div class="bottom-panel">
+      <div class="current-word" id="currentWordDisplay">Press Enter to start climbing</div>
+      <div class="input-row">
+        <input id="answerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type missing letters/chars" />
+        <button id="submitBtn">Submit</button>
+      </div>
+      <div class="hint-row" id="hintRow"></div>
+      <div class="small-note">Move with A/D or Arrow keys. Type missing characters and press Enter before words hit you.</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="card" id="overlayCard"></div>
+  </div>
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
