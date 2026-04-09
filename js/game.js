@@ -15,6 +15,9 @@ const currentWordDisplay = document.getElementById("currentWordDisplay");
 const hintRow = document.getElementById("hintRow");
 const overlay = document.getElementById("overlay");
 const overlayCard = document.getElementById("overlayCard");
+const startGate = document.getElementById("startGate");
+const startBtn = document.getElementById("startBtn");
+const startNote = document.getElementById("startNote");
 
 const WIDTH = 800;
 const HEIGHT = 600;
@@ -318,7 +321,7 @@ class Game {
     this.highScore = Number(localStorage.getItem("cmv_high_score") || 0);
     this.fails = 0;
     this.totalCorrect = 0;
-    this.state = "playing";
+    this.state = "ready";
     this.language = localStorage.getItem("cmv_language") || "EN";
     this.words = [];
     this.particles = [];
@@ -361,6 +364,7 @@ class Game {
     });
 
     submitBtn.addEventListener("click", () => this.submitAnswer());
+    startBtn.addEventListener("click", () => this.startLevel());
 
     restartBtn.addEventListener("click", () => {
       this.restartAll();
@@ -390,7 +394,7 @@ class Game {
     this.score = 0;
     this.fails = 0;
     this.totalCorrect = 0;
-    this.state = "playing";
+    this.state = "ready";
     this.words = [];
     this.particles = [];
     this.scrollY = 0;
@@ -399,21 +403,38 @@ class Game {
     this.updateHUD();
     this.hideOverlay();
     answerInput.value = "";
-    answerInput.focus();
+    this.showStartGate("Press Start when you are ready.");
   }
 
   resetLevel(isFresh = false) {
     this.words = [];
     this.particles = [];
     this.levelManager.prepareLevel();
-    this.state = "playing";
+    this.state = "ready";
     this.shakeTime = 0;
     this.score = 0;
     this.refreshTargetWord();
     this.updateHUD();
     this.hideOverlay();
     answerInput.value = "";
+    this.showStartGate("Press Start to begin this level.");
+  }
+
+  showStartGate(message) {
+    startNote.textContent = message;
+    startGate.classList.add("show");
+    currentWordDisplay.textContent = "Press Start when you are ready";
+    hintRow.innerHTML = "";
+    startBtn.focus();
+  }
+
+  startLevel() {
+    if (overlay.classList.contains("show")) return;
+    this.state = "playing";
+    startGate.classList.remove("show");
     answerInput.focus();
+    this.sound.ensure();
+    this.refreshTargetWord();
   }
 
   levelFail() {
@@ -437,6 +458,7 @@ class Game {
 
   completeLevel() {
     this.state = "paused";
+    startGate.classList.remove("show");
     this.words = [];
     this.targetWord = null;
     const next = this.level + 1;
@@ -481,6 +503,7 @@ class Game {
 
   stopRun() {
     this.state = "gameover";
+    startGate.classList.remove("show");
     this.words = [];
     this.targetWord = null;
 
@@ -503,6 +526,7 @@ class Game {
 
   gameOver(won) {
     this.state = "gameover";
+    startGate.classList.remove("show");
     this.words = [];
     this.targetWord = null;
 
@@ -596,7 +620,9 @@ class Game {
   refreshTargetWord() {
     if (!this.words.length) {
       this.targetWord = null;
-      currentWordDisplay.textContent = "Watch the slope and type missing characters";
+      currentWordDisplay.textContent = this.state === "ready"
+        ? "Press Start when you are ready"
+        : "Watch the slope and type missing characters";
       hintRow.innerHTML = "";
       return;
     }
