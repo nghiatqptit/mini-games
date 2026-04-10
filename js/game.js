@@ -331,6 +331,7 @@ class Game {
     this.scrollY = 0;
     this.sound = new SoundEngine();
     this.lastTs = 0;
+    this.hasStartedOnce = false;
     this.learnedSet = new Set(JSON.parse(localStorage.getItem("cmv_learned") || "[]"));
 
     langSelect.value = this.language;
@@ -403,7 +404,11 @@ class Game {
     this.updateHUD();
     this.hideOverlay();
     answerInput.value = "";
-    this.showStartGate("Press Start when you are ready.");
+    if (!this.hasStartedOnce) {
+      this.showStartGate("Press Start when you are ready.");
+    } else {
+      this.startLevel();
+    }
   }
 
   resetLevel(isFresh = false) {
@@ -417,7 +422,12 @@ class Game {
     this.updateHUD();
     this.hideOverlay();
     answerInput.value = "";
-    this.showStartGate("Press Start to begin this level.");
+    if (!this.hasStartedOnce) {
+      const message = isFresh ? "Press Start when you are ready." : "Press Start to begin this level.";
+      this.showStartGate(message);
+    } else {
+      this.startLevel();
+    }
   }
 
   showStartGate(message) {
@@ -430,6 +440,7 @@ class Game {
 
   startLevel() {
     if (overlay.classList.contains("show")) return;
+    this.hasStartedOnce = true;
     this.state = "playing";
     startGate.classList.remove("show");
     answerInput.focus();
@@ -446,9 +457,10 @@ class Game {
 
     this.showOverlay(
       "Level Failed",
-      "Score dropped below 0. You can retry the same level.",
+      "Score dropped below 0. Press Start to retry this level or Stop to end the run.",
       [
-        { label: "Retry Level", className: "muted-btn", action: () => this.resetLevel() }
+        { label: "Retry", className: "muted-btn", action: () => this.resetLevel() },
+        { label: "Stop", className: "danger-btn", action: () => this.stopRun() }
       ],
       []
     );

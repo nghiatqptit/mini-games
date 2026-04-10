@@ -246,7 +246,7 @@ canvas {
 }
 
 .card {
-  width: min(760px, 95vw);
+  width: min(600px, 95vw);
   max-height: 85vh;
   overflow: auto;
   background: rgba(244, 249, 255, 0.97);
