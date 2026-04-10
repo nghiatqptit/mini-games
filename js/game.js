@@ -530,10 +530,16 @@ class Game {
       "Climb Stopped",
       "You chose to end the run after this level.",
       [
-        { label: "Restart", className: "muted-btn", action: () => this.restartAll() }
+        { label: "Restart", className: "muted-btn", action: () => this.restartAll() },
+        { label: "Cancel", className: "danger-btn", action: () => this.returnToInitialStart() }
       ],
       stats
     );
+  }
+
+  returnToInitialStart() {
+    this.hasStartedOnce = false;
+    this.restartAll();
   }
 
   gameOver(won) {
